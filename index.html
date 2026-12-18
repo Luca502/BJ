@@ -157,19 +157,59 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;bac
 .seat{flex:0 1 210px;min-width:180px}
 .pips{position:absolute;left:21%;right:21%;top:14%;bottom:14%}
 .pips span{position:absolute;transform:translate(-50%,-50%);font-size:1.1rem;line-height:1}
-.ace{position:absolute;inset:0;display:grid;place-items:center;font-size:2.9rem}
 .court{position:absolute;left:22%;right:22%;top:12%;bottom:12%}
 .court svg{width:100%;height:100%;display:block}
 .guest{width:90px;height:130px}
 .gp{left:8px;top:10px;width:74px;height:74px;filter:drop-shadow(0 3px 3px rgba(0,0,0,.45))}
 .chair{height:70px;bottom:22px}
 .gname{position:absolute;left:-6px;right:-6px;bottom:0;text-align:center;font:600 .74rem var(--sans);color:var(--gold);text-shadow:0 1px 2px #000;white-space:nowrap}
-@media(max-width:560px){.pips span{font-size:.9rem}.ace{font-size:2.3rem}}
 .top{flex-wrap:wrap;gap:8px}
 .tools{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 .hint.tip{opacity:1;color:var(--gold);font-size:.92rem;margin-top:8px}
 .coin{position:fixed;top:-40px;pointer-events:none;z-index:60;animation:fall 2.4s ease-in forwards}
 @keyframes fall{to{transform:translateY(115vh) rotate(540deg)}}
+
+.card{width:6.4em;height:9em;margin-left:var(--ov,6px);border-radius:.6em;padding:0;display:block;font-size:14px;color:var(--ink);background:linear-gradient(160deg,#fffefa 0%,#fbf6e8 70%,#efe5cb 100%);border:1px solid #c9bd9c;box-shadow:0 .25em .7em rgba(0,0,0,.5);position:relative;font-family:var(--serif)}
+.card.red{color:var(--red)}
+.hand .card:first-child{margin-left:0}
+.seat .card{font-size:11.5px}
+.hand{padding-left:0;justify-content:center;align-items:flex-start}
+.seat .hand{min-height:105px}
+.dealer .hand{min-height:128px}
+.idx{position:absolute;display:flex;flex-direction:column;align-items:center;line-height:1;min-width:1em;font-size:1em}
+.idx b{font-weight:800;font-size:1.1em;letter-spacing:-.04em}
+.idx svg{width:.78em;height:.78em;margin-top:.18em;fill:currentColor}
+.idx.tl{left:.22em;top:.3em}
+.idx.br{right:.22em;bottom:.3em;transform:rotate(180deg)}
+.face{position:absolute;left:0;top:0;right:0;bottom:0}
+.pips{position:absolute;left:2.15em;right:2.15em;top:1.25em;bottom:1.25em}
+.pips svg{position:absolute;width:1.02em;height:1.02em;fill:currentColor}
+.ace{position:absolute;left:0;top:0;right:0;bottom:0}
+.ace svg{position:absolute;left:50%;top:50%;width:3.4em;height:3.4em;margin:-1.7em 0 0 -1.7em;fill:currentColor}
+.court{position:absolute;left:1.45em;right:1.45em;top:.9em;bottom:.9em}
+.court svg{width:100%;height:100%;display:block}
+.card.back{border:.3em solid #fbf6e8;background:repeating-linear-gradient(45deg,transparent 0,transparent 6px,rgba(226,184,92,.55) 6px,rgba(226,184,92,.55) 7px),repeating-linear-gradient(-45deg,transparent 0,transparent 6px,rgba(226,184,92,.55) 6px,rgba(226,184,92,.55) 7px),var(--wine)}
+@media(max-width:560px){.card{font-size:12px}.seat .card{font-size:10.5px}.dealer .hand{min-height:112px}.seat .hand{min-height:96px}}
+
+.card{font-size:16px;flex:none}
+.seat .card{font-size:13px}
+.seat .hand{min-height:120px}
+.dealer .hand{min-height:148px}
+.pips{left:1.95em;right:1.95em;top:1.3em;bottom:1.3em}
+.pips svg{width:1.08em;height:1.08em}
+.ace svg{width:3.6em;height:3.6em;margin:-1.8em 0 0 -1.8em}
+.court{left:1.3em;right:1.3em;top:.7em;bottom:.7em}
+.inscr{top:auto;bottom:8px;opacity:.2}
+.inscr text{font-size:26px}
+.felt{padding-bottom:62px}
+@media(max-width:560px){.card{font-size:13px}.seat .card{font-size:11px}.dealer .hand{min-height:120px}.seat .hand{min-height:102px}.felt{padding-bottom:50px}}
+.seats{gap:12px}
+.seat{flex:0 1 200px;min-width:0}
+.seat .card{font-size:calc(12.5px*var(--cs,1))}
+.pips{left:1.85em;right:1.85em}
+.pips svg{width:1.15em;height:1.15em}
+.court{left:1.15em;right:1.15em}
+@media(max-width:560px){.seat .card{font-size:calc(11px*var(--cs,1))}}
 </style>
 </head>
 <body>
@@ -199,7 +239,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;bac
     </div>
     <div class="stage"><div class="gcol" id="gl"></div>
     <div class="felt">
-    <div class="inscr"><svg viewBox="0 0 600 120" aria-hidden="true"><path id="arc" d="M30,105 Q300,-15 570,105" fill="none"/><text><textPath href="#arc" startOffset="50%" text-anchor="middle">Blackjack zahlt 3 zu 2</textPath></text></svg></div>
+    <div class="inscr"><svg viewBox="0 0 600 60" aria-hidden="true"><path id="arc" d="M60,12 Q300,52 540,12" fill="none"/><text><textPath href="#arc" startOffset="50%" text-anchor="middle">Blackjack zahlt 3 zu 2</textPath></text></svg></div>
     <div class="dealer">
       <div class="pepe">
         <div class="avatar" id="av" aria-hidden="true"></div>
@@ -256,24 +296,37 @@ function val(h){
   return t;
 }
 const isBJ=h=>h.length===2&&val(h)===21;
+const SUITP={'♠':'M50 6C50 6 10 38 10 60C10 74 21 82 32 82C40 82 46 78 49 73C48 84 44 90 36 94L64 94C56 90 52 84 51 73C54 78 60 82 68 82C79 82 90 74 90 60C90 38 50 6 50 6Z','♥':'M50 88C20 66 6 48 6 32C6 18 17 9 29 9C38 9 46 14 50 22C54 14 62 9 71 9C83 9 94 18 94 32C94 48 80 66 50 88Z','♦':'M50 6L88 50L50 94L12 50Z','♣':'M50 8C40 8 33 15 33 24C33 30 36 35 41 38C38 37 35 36 32 36C22 36 14 44 14 54C14 64 22 72 32 72C39 72 45 69 48 64C47 78 44 86 36 92L64 92C56 86 53 78 52 64C55 69 61 72 68 72C78 72 86 64 86 54C86 44 78 36 68 36C65 36 62 37 59 38C64 35 67 30 67 24C67 15 60 8 50 8Z'};
+const suit=(s,st)=>`<svg viewBox="0 0 100 100" aria-hidden="true"${st?` style="${st}"`:''}><path d="${SUITP[s]||SUITP['♠']}"/></svg>`;
 const PIP={'2':[[1,0],[1,1]],'3':[[1,0],[1,.5],[1,1]],'4':[[0,0],[2,0],[0,1],[2,1]],'5':[[0,0],[2,0],[1,.5],[0,1],[2,1]],'6':[[0,0],[2,0],[0,.5],[2,.5],[0,1],[2,1]],'7':[[0,0],[2,0],[1,.25],[0,.5],[2,.5],[0,1],[2,1]],'8':[[0,0],[2,0],[1,.25],[0,.5],[2,.5],[1,.75],[0,1],[2,1]],'9':[[0,0],[2,0],[0,.33],[2,.33],[1,.5],[0,.67],[2,.67],[0,1],[2,1]],'10':[[0,0],[2,0],[1,.17],[0,.33],[2,.33],[0,.67],[2,.67],[1,.83],[0,1],[2,1]]};
-function court(r,col){
-  const half=`<circle cx="20" cy="14" r="5.5" fill="#f3d3ae"/><circle cx="18" cy="13.5" r=".7" fill="#222"/><circle cx="22" cy="13.5" r=".7" fill="#222"/><path d="M6 28Q8 20 20 19.5Q32 20 34 28Z" fill="${col}"/><path d="M6 28Q8 20 20 19.5Q32 20 34 28" fill="none" stroke="#d9ae4f" stroke-width="1.2"/><circle cx="20" cy="23.5" r="1" fill="#d9ae4f"/>`
-   +(r==='K'?'<path d="M14.5 9.5L15 3.5L17.8 7L20 2.5L22.2 7L25 3.5L25.5 9.5Z" fill="#d9ae4f"/><path d="M15.8 15.5Q20 23 24.2 15.5Q20 18.5 15.8 15.5Z" fill="#9a9a9a"/>'
-   :r==='Q'?'<path d="M15 9L15.8 4L18.2 7L20 3.5L21.8 7L24.2 4L25 9Z" fill="#d9ae4f"/><path d="M14.3 9Q12.5 17 15 20L16.5 12ZM25.7 9Q27.5 17 25 20L23.5 12Z" fill="#7a3b1e"/>'
-   :`<path d="M14 9.5Q20 1 26 9.5Z" fill="${col}"/><path d="M24 6Q31 1 30 10" stroke="#d9ae4f" stroke-width="1.3" fill="none"/>`);
-  return `<svg viewBox="0 0 40 56" aria-hidden="true"><rect x="1" y="1" width="38" height="54" rx="2" fill="#fffdf6" stroke="${col}" stroke-width=".8"/><g>${half}</g><g transform="rotate(180 20 28)">${half}</g><path d="M2 28H38" stroke="${col}" stroke-width=".4" opacity=".4"/></svg>`;
+function court(r,col,st){
+  const red=col==='#b3202f',trim='#d9ae4f',skin='#f3d3ae',robe=red?'#b3202f':'#1f2a44',acc=red?'#1f3f8f':'#b3202f';
+  const ruff='<path d="M20 25.5Q28 31 36 25.5L34.5 29Q28 33 21.5 29Z" fill="#fff" stroke="#ddd" stroke-width=".4"/>';
+  const body=`<path d="M5 40Q7 27 28 25Q49 27 51 40Z" fill="${robe}"/><path d="M5 40Q7 27 28 25Q49 27 51 40" fill="none" stroke="${trim}" stroke-width="1.6"/><path d="M14 40L28 28L42 40" fill="none" stroke="${trim}" stroke-width="1"/><circle cx="28" cy="34" r="1.7" fill="${acc}" stroke="${trim}" stroke-width=".6"/>`;
+  const face=`<ellipse cx="28" cy="17" rx="7.2" ry="8.4" fill="${skin}" stroke="#c9a27a" stroke-width=".4"/><circle cx="25" cy="16.5" r=".8" fill="#222"/><circle cx="31" cy="16.5" r=".8" fill="#222"/><path d="M28 17.5V20.5" stroke="#c9a27a" stroke-width=".5"/>`;
+  const mouth=c=>`<path d="M25.5 22.3Q28 24 30.5 22.3" stroke="${c}" fill="none" stroke-width=".8" stroke-linecap="round"/>`;
+  let fig;
+  if(r==='K')fig=`<path d="M46 40V9" stroke="#c9c9c9" stroke-width="1.8"/><path d="M42 22H50" stroke="${trim}" stroke-width="1.8"/>${body}${ruff}${face}<path d="M20.5 17Q20.5 31 28 32Q35.5 31 35.5 17Q33 26 28 26Q23 26 20.5 17Z" fill="#a8a8a8"/>${mouth('#8a3a2e')}<path d="M19 12L19.5 3.5L23.5 8L28 2L32.5 8L36.5 3.5L37 12Z" fill="${trim}" stroke="#8a6a1f" stroke-width=".5"/><circle cx="28" cy="4.4" r=".9" fill="${acc}"/>`;
+  else if(r==='Q')fig=`<path d="M46 40V21" stroke="#3a7d44" stroke-width="1.3"/><circle cx="46" cy="18" r="3.2" fill="${acc}"/><circle cx="46" cy="18" r="1.1" fill="${trim}"/><path d="M19.5 14Q16.5 27 21 33L24.5 22ZM36.5 14Q39.5 27 35 33L31.5 22Z" fill="#7a3b1e"/>${body}${ruff}${face}${mouth('#c4263a')}<path d="M20.8 14.5Q21 8 28 8Q35 8 35.2 14.5Q31 10.8 28 10.8Q25 10.8 20.8 14.5Z" fill="#7a3b1e"/><path d="M21.5 11L22.5 5L25.5 8.5L28 4L30.5 8.5L33.5 5L34.5 11Z" fill="${trim}" stroke="#8a6a1f" stroke-width=".5"/>`;
+  else fig=`<path d="M46 40V8" stroke="#7a5a2f" stroke-width="1.5"/><path d="M46 8L49.8 14L46 13Z" fill="#c9c9c9"/>${body}${ruff}${face}${mouth('#8a3a2e')}<path d="M20.8 15Q20 8 28 8Q36 8 35.2 15Q33 10.8 28 11.3Q23 10.8 20.8 15Z" fill="#5a3a22"/><path d="M19 11.5Q21 3 31 4Q38 5 36 11.5Q28 8 19 11.5Z" fill="${robe}" stroke="${trim}" stroke-width=".6"/><path d="M33 5Q42 0 41 10Q38 5 34 7Z" fill="${trim}"/>`;
+  const half=`${fig}<svg x="3" y="3" width="8" height="8" viewBox="0 0 100 100"><path d="${SUITP[st]||SUITP['♠']}" fill="${col}"/></svg>`;
+  return `<svg viewBox="0 0 56 82" aria-hidden="true"><rect x=".6" y=".6" width="54.8" height="80.8" rx="3" fill="#fff9e8" stroke="${col}" stroke-width="1"/><g transform="translate(0,1)">${half}</g><g transform="rotate(180 28 41) translate(0,1)">${half}</g><path d="M1 41H55" stroke="${col}" stroke-width=".4" opacity=".35"/></svg>`;
 }
 function cardFace(c){
-  if(c.r==='A')return `<div class="ace">${c.s}</div>`;
-  if(PIP[c.r])return `<div class="pips">${PIP[c.r].map(([x,y])=>`<span style="left:${x*50}%;top:${y*100}%${y>.5?';transform:translate(-50%,-50%) rotate(180deg)':''}">${c.s}</span>`).join('')}</div>`;
-  return `<div class="court">${court(c.r,(c.s==='♥'||c.s==='♦')?'#b3202f':'#1b1b1f')}</div>`;
+  if(c.r==='A')return `<div class="ace">${suit(c.s)}</div>`;
+  if(PIP[c.r])return `<div class="pips">${PIP[c.r].map(([x,y])=>suit(c.s,`left:${x*50}%;top:${y*100}%;margin:-.575em 0 0 -.575em${y>.5?';transform:rotate(180deg)':''}`)).join('')}</div>`;
+  return `<div class="court">${court(c.r,(c.s==='♥'||c.s==='♦')?'#b3202f':'#1b1b1f',c.s)}</div>`;
 }
 function cardHTML(c,hide){
   if(hide)return `<div class="card back${c.fresh?' deal':''}"></div>`;
   const red=c.s==='♥'||c.s==='♦';
-  return `<div class="card${red?' red':''}${c.fresh?' deal':''}"><div class="c">${c.r}<small>${c.s}</small></div>${cardFace(c)}<div class="c b">${c.r}<small>${c.s}</small></div></div>`;
+  const ix=`<b>${c.r}</b>${suit(c.s)}`;
+  return `<div class="card${red?' red':''}${c.fresh?' deal':''}"><div class="idx tl">${ix}</div><div class="face">${cardFace(c)}</div><div class="idx br">${ix}</div></div>`;
 }
+const mob=()=>matchMedia('(max-width:560px)').matches;
+const seatCW=()=>mob()?70:80,dealCW=()=>mob()?83:102;
+const handScale=n=>n<=3?1:n<=5?.82:.7;
+function handOv(n,cw,avail){if(n<2)return 0;const need=n*cw;return need<=avail?6:-Math.round((need-avail)/(n-1))}
 
 /* ---------- Pepes Sprüche ---------- */
 const L={
@@ -292,6 +345,7 @@ function render(){
   if(online.role==='host')broadcast();
   if(guestN!==players.length)buildGuests();
   const dh=dealer.hand;
+  $('dhand').style.setProperty('--ov',handOv(dh.length,dealCW(),460)+'px');
   $('dhand').innerHTML=dh.map((c,i)=>cardHTML(c,dealer.hidden&&i===1).replace('class="card','class="card'+(dealer.flip&&i===1?' flip':''))).join('');
   if(dh.length){
     const dv=dealer.hidden?val([dh[0]]):val(dh);
@@ -305,7 +359,7 @@ function render(){
     return `<div class="seat${active?' active':''}${out?' out':''}${p.res&&p.res.cls==='win'?' won':''}">
       <div class="sname">${p.name} ${sc}${online.role&&i===online.mySeat?'<span class="me">Du</span>':''}</div>
       <div class="chips"><b>${p.chips}</b> Chips</div>
-      <div class="hand">${p.hand.map(c=>cardHTML(c)).join('')}</div>
+      <div class="hand" style="--ov:${handOv(p.hand.length,seatCW()*handScale(p.hand.length),172)}px;--cs:${handScale(p.hand.length)}">${p.hand.map(c=>cardHTML(c)).join('')}</div>
       <div class="bet">${p.bet?`${stack(p.bet)}<div>Einsatz ${p.bet}</div>`:''}</div>
       <div class="res ${p.res?p.res.cls:''}">${p.res?p.res.t:''}</div>
     </div>`;
